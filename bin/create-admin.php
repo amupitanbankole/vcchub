@@ -28,7 +28,7 @@ if ($check->fetch()) {
     exit(1);
 }
 
-$publicId = \\VCCHub\\Auth\\Auth::publicId();
+$publicId = \VCCHub\Auth\Auth::publicId();
 $insert = $pdo->prepare("INSERT INTO users (public_id,email,password_hash,full_name,role,status,email_verified_at) VALUES (?,?,?,?,'admin','active',UTC_TIMESTAMP())");
 $insert->execute([$publicId, $email, password_hash($password, PASSWORD_DEFAULT), $name]);
 echo "Administrator account created. Keep the credentials secure.\n";
