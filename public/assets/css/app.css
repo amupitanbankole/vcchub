@@ -1,0 +1,20 @@
+:root {
+  --vc-ink: #102b36;
+  --vc-muted: #647780;
+  --vc-teal: #11a88b;
+  --vc-bg: #f3f7f8;
+}
+body { background: var(--vc-bg); color: var(--vc-ink); font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+.navbar-brand { font-weight: 800; letter-spacing: -.04em; }
+.brand-mark { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:11px; color:white; background:var(--vc-ink); margin-right:8px; }
+.hero { background:linear-gradient(135deg,#102b36,#1b5360); color:white; border-radius:24px; }
+.hero-muted { color:#bfd3d8; }
+.stat-card,.panel { background:white; border:1px solid #e5edef; border-radius:18px; box-shadow:0 8px 28px rgba(16,43,54,.04); }
+.stat-label { color:var(--vc-muted); font-size:.82rem; }
+.stat-value { font-size:1.8rem; font-weight:800; letter-spacing:-.04em; }
+.card-preview { background:linear-gradient(135deg,#183c49,#276575); color:white; border-radius:18px; min-height:190px; }
+.card-chip { width:35px; height:26px; border-radius:6px; background:linear-gradient(135deg,#d6c89b,#f4e8c3); }
+.demo-pill { background:#fff4d6; color:#805b00; border:1px solid #f2e3b6; }
+.btn-teal { background:var(--vc-teal); color:white; border:0; }
+.btn-teal:hover { background:#0d9279; color:white; }
+.small-muted { color:var(--vc-muted); font-size:.82rem; }
