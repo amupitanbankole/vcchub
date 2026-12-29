@@ -13,7 +13,7 @@ final class Auth
     {
         $name = trim($name);
         $email = strtolower(trim($email));
-        if ($name === '' || mb_strlen($name) > 160) {
+        preg_match_all('/./us', $name, $nameChars);\n        if ($name === '' || count($nameChars[0] ?? []) > 160) {
             throw new RuntimeException('Enter your full name (maximum 160 characters).');
         }
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
