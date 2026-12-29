@@ -19,7 +19,8 @@ $mode = getenv('CARD_ISSUER_MODE') ?: 'sandbox';
     <a class="navbar-brand d-flex align-items-center" href="#"><span class="brand-mark">V</span>VCCHub</a>
     <div class="d-flex align-items-center gap-2">
       <span class="badge demo-pill text-uppercase"><?= e($mode) ?> mode</span>
-      <a class="btn btn-sm btn-outline-dark" href="#overview">Overview</a>
+      <a class="btn btn-sm btn-outline-dark" href="login.php">Sign in</a>
+      <a class="btn btn-sm btn-dark" href="register.php">Create account</a>
     </div>
   </div>
 </nav>
@@ -30,7 +31,10 @@ $mode = getenv('CARD_ISSUER_MODE') ?: 'sandbox';
         <span class="badge rounded-pill text-bg-light mb-3">USD virtual card management</span>
         <h1 class="display-5 fw-bold mb-3">Your cards. Your controls.</h1>
         <p class="hero-muted fs-5 mb-4">A secure control centre for virtual cards, funding activity and spending visibility — built to connect to an approved issuing programme.</p>
-        <a class="btn btn-teal btn-lg px-4" href="#cards">Explore dashboard</a>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-teal btn-lg px-4" href="register.php">Get started</a>
+          <a class="btn btn-outline-light btn-lg px-4" href="login.php">Sign in</a>
+        </div>
       </div>
       <div class="col-lg-5">
         <div class="card-preview p-4 shadow-lg">
