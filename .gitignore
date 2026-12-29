@@ -1,0 +1,10 @@
+/.env
+/vendor/
+/storage/logs/*
+/storage/cache/*
+/storage/sessions/*
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.log
