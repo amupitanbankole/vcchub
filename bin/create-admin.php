@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
-require_once dirname(__DIR__) . '/config/database.php';
+require_once dirname(__DIR__) . '/config/database.php';\nrequire_once dirname(__DIR__) . '/app/Auth/Auth.php';
 echo "VCCHub administrator setup\n";
 $email = strtolower(trim((string)readline('Admin email: ')));
 $name = trim((string)readline('Admin full name: '));
