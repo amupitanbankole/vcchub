@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/config/bootstrap.php';
+require_once dirname(__DIR__) . '/config/database.php';
+require_once dirname(__DIR__) . '/app/Auth/Auth.php';
+use VCCHub\Auth\Auth;
+$user=Auth::requireUser(); $pdo=db(); $uid=(int)$user['id'];
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ if(!hash_equals(csrf_token(),(string)($_POST['csrf_token']??''))){http_response_code(400);exit('Invalid security token.');}
+ $q=$pdo->prepare('UPDATE notifications SET read_at=UTC_TIMESTAMP() WHERE user_id=? AND read_at IS NULL');$q->execute([$uid]);
+ header('Location: notifications.php?updated=1');exit;
+}
+$q=$pdo->prepare('SELECT title,message,action_url,read_at,created_at FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 100');$q->execute([$uid]);$items=$q->fetchAll();
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notifications · VCCHub</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="assets/css/app.css" rel="stylesheet"></head><body class="bg-light"><nav class="navbar bg-white border-bottom"><div class="container"><a class="navbar-brand" href="dashboard.php"><span class="brand-mark">V</span>VCCHub</a><a class="btn btn-sm btn-outline-dark" href="dashboard.php">Dashboard</a></div></nav><main class="container py-5"><div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h2 fw-bold">Notifications</h1><p class="small-muted mb-0">Important updates about your account.</p></div><?php if($items):?><form method="post"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><button class="btn btn-outline-dark btn-sm">Mark all as read</button></form><?php endif;?></div><?php if(isset($_GET['updated'])):?><div class="alert alert-success">Notifications marked as read.</div><?php endif;?><section class="panel p-3 p-md-4"><?php if(!$items):?><p class="small-muted mb-0">No notifications yet.</p><?php else:foreach($items as $n):?><article class="py-3 border-bottom"><div class="d-flex justify-content-between gap-3"><div><strong><?=e($n['title'])?></strong><?php if(!$n['read_at']):?> <span class="badge text-bg-primary">New</span><?php endif;?><p class="mb-1 mt-2"><?=e($n['message'])?></p><?php if($n['action_url'] && str_starts_with($n['action_url'],'/')):?><a href="<?=e($n['action_url'])?>">View details</a><?php endif;?></div><time class="small-muted text-nowrap"><?=e(date('M j, Y',strtotime($n['created_at'])))?></time></div></article><?php endforeach;endif;?></section></main></body></html>

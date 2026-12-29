@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/config/bootstrap.php';
+require_once dirname(__DIR__) . '/config/database.php';
+require_once dirname(__DIR__) . '/app/Auth/Auth.php';
+use VCCHub\Auth\Auth;
+$user=Auth::requireUser();$pdo=db();$error=null;$success=false;
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ if(!hash_equals(csrf_token(),(string)($_POST['csrf_token']??'')))$error='Your session expired. Refresh and try again.';
+ else{$name=trim((string)($_POST['full_name']??''));$country=strtoupper(trim((string)($_POST['country_code']??'')));preg_match_all('/./us',$name,$chars);
+ if($name===''||count($chars[0]??[])>160)$error='Enter a name of up to 160 characters.';
+ elseif($country!==''&&!preg_match('/^[A-Z]{2}$/',$country))$error='Use a two-letter country code, such as US.';
+ else{$q=$pdo->prepare('UPDATE users SET full_name=?,country_code=? WHERE id=?');$q->execute([$name,$country!==''?$country:null,(int)$user['id']]);$_SESSION['user']['full_name']=$name;$success=true;}
+ }}
+$q=$pdo->prepare('SELECT email,full_name,country_code,created_at FROM users WHERE id=? LIMIT 1');$q->execute([(int)$user['id']]);$profile=$q->fetch()?:[];
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Account settings · VCCHub</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="assets/css/app.css" rel="stylesheet"></head><body class="bg-light"><nav class="navbar bg-white border-bottom"><div class="container"><a class="navbar-brand" href="dashboard.php"><span class="brand-mark">V</span>VCCHub</a><a class="btn btn-sm btn-outline-dark" href="dashboard.php">Dashboard</a></div></nav><main class="container py-5"><div class="row justify-content-center"><div class="col-lg-7"><section class="panel p-4 p-md-5"><h1 class="h3 fw-bold">Account settings</h1><p class="small-muted mb-4">Manage your basic profile details.</p><?php if($error):?><div class="alert alert-danger"><?=e($error)?></div><?php endif;?><?php if($success):?><div class="alert alert-success">Your profile has been updated.</div><?php endif;?><form method="post"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><div class="mb-3"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" maxlength="160" value="<?=e($profile['full_name']??'')?>" required></div><div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" value="<?=e($profile['email']??'')?>" readonly><div class="form-text">Email changes require a separate verification flow.</div></div><div class="mb-3"><label class="form-label" for="country_code">Country code (optional)</label><input class="form-control text-uppercase" id="country_code" name="country_code" maxlength="2" pattern="[A-Za-z]{2}" placeholder="US" value="<?=e($profile['country_code']??'')?>"><div class="form-text">Use a two-letter ISO country code.</div></div><button class="btn btn-teal">Save changes</button></form><hr><div class="small-muted">Member since <?=e(date('F Y',strtotime((string)($profile['created_at']??'now'))))?></div></section></div></div></main></body></html>
