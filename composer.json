@@ -1,0 +1,20 @@
+{
+  "name": "vcchub/platform",
+  "description": "Sandbox-first virtual card management platform",
+  "type": "project",
+  "require": {
+    "php": "^8.4",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "VCCHub\\": "app/"
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  }
+}
